@@ -1,36 +1,32 @@
-# Lab: Pricing & Discount Engine (Refactoring + Gradle + Testing)
+# Pricing & Discount Engine
 
-## Objective
-This lab combines:
-- Git/GitHub workflow
-- Refactoring of poor-quality code
-- Gradle build system
-- Java unit testing (JUnit)
-- Python-based integration testing
+**Student:** mouna-se  
+**Lab:** Refactoring + Gradle + Testing
 
-Students start from a badly designed Java class and progressively improve it.
+## How to run tests
 
-## Project Overview
+### Java unit tests
+./gradlew test
 
-Build a **pricing engine** that calculates the final price of an order.
+### Python integration tests
+python -m pytest test_pricing.py -v
 
-### Inputs
-- List of item prices
-- Quantities
-- Customer type (`REGULAR`, `VIP`)
-- Discount code (`SAVE10`, `SAVE20`, etc.)
+## Project architecture after refactoring
 
-### Outputs
-- Subtotal
-- Discount amount
-- Tax
-- Final price
+- PricingEngine – main entry point
+- OrderCalculator – calculates subtotal
+- DiscountService – applies discount codes and VIP discount
+- TaxService – calculates 15% tax
+- PriceResult – DTO for output
 
-## Lab Workflow
+## Original bad code
 
-1. Create a Gradle-based Java project  
-2. Initialize a Git repository and push to GitHub  
-3. Add the provided “bad design” starter code  
-4. Write initial unit tests (JUnit)  
-5. Refactor the code (improve structure, separation of concerns, readability)  
-6. Continue committing at each logical step with clear messages
+See commit: feat: add bad-design starter code for PricingEngine
+
+## Commits timeline
+
+1. feat: add bad-design starter code for PricingEngine
+2. test: add initial JUnit tests for PricingEngine
+3. refactor: separate concerns into services
+4. test: add Python integration tests
+5. docs: finalize README
