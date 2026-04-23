@@ -20,8 +20,8 @@ python -m pytest test_pricing.py -v
 - PriceResult – DTO for output
 
 ## Original bad code
-
-See commit: feat: add bad-design starter code for PricingEngine
+The original poorly designed code is available in:  
+`app/src/main/java/com/lab/pricing/PricingEngine_bad.java`
 
 ## Commits timeline
 
