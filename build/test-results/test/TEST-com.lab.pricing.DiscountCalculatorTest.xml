@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="DiscountCalculator" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-23T07:26:47.802Z" hostname="MBP-de-Mac.mshome.net" time="0.074">
+  <properties/>
+  <testcase name="SAVE10 applies 10% discount" classname="com.lab.pricing.DiscountCalculatorTest" time="0.05"/>
+  <testcase name="unknown promo code throws" classname="com.lab.pricing.DiscountCalculatorTest" time="0.003"/>
+  <testcase name="VIP gets 5% loyalty discount" classname="com.lab.pricing.DiscountCalculatorTest" time="0.001"/>
+  <testcase name="SAVE20 applies 20% discount" classname="com.lab.pricing.DiscountCalculatorTest" time="0.001"/>
+  <testcase name="null promo code means no discount" classname="com.lab.pricing.DiscountCalculatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

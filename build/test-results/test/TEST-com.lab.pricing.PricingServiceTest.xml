@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="PricingService" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-23T07:26:47.885Z" hostname="MBP-de-Mac.mshome.net" time="0.012">
+  <properties/>
+  <testcase name="single item subtotal correct" classname="com.lab.pricing.PricingServiceTest" time="0.006"/>
+  <testcase name="no promo: tax only" classname="com.lab.pricing.PricingServiceTest" time="0.001"/>
+  <testcase name="VIP + SAVE10 combined discount" classname="com.lab.pricing.PricingServiceTest" time="0.001"/>
+  <testcase name="empty item list throws" classname="com.lab.pricing.PricingServiceTest" time="0.001"/>
+  <testcase name="SAVE10 on 200 gives correct final price" classname="com.lab.pricing.PricingServiceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

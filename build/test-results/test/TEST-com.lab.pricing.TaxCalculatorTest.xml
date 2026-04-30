@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="TaxCalculator" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-23T07:26:47.898Z" hostname="MBP-de-Mac.mshome.net" time="0.007">
+  <properties/>
+  <testcase name="tax rate above 1 throws" classname="com.lab.pricing.TaxCalculatorTest" time="0.004"/>
+  <testcase name="tax on 100.00 at default rate = 8.50" classname="com.lab.pricing.TaxCalculatorTest" time="0.0"/>
+  <testcase name="negative taxable amount throws" classname="com.lab.pricing.TaxCalculatorTest" time="0.0"/>
+  <testcase name="default rate is 8.5%" classname="com.lab.pricing.TaxCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

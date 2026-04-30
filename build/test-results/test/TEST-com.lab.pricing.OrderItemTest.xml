@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="OrderItem" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-23T07:26:47.879Z" hostname="MBP-de-Mac.mshome.net" time="0.005">
+  <properties/>
+  <testcase name="negative unit price throws" classname="com.lab.pricing.OrderItemTest" time="0.001"/>
+  <testcase name="zero unit price is allowed" classname="com.lab.pricing.OrderItemTest" time="0.001"/>
+  <testcase name="getLineTotal returns unitPrice x quantity" classname="com.lab.pricing.OrderItemTest" time="0.001"/>
+  <testcase name="zero quantity throws" classname="com.lab.pricing.OrderItemTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
