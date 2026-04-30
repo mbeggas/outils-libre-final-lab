@@ -15,24 +15,25 @@ public class PricingEngineTest {
 
     @Test
     public void testDiscountSAVE10() {
-        double result = PricingEngine.applyDiscount(100, "SAVE10");
+        double result = DiscountService.applyDiscount(100, "SAVE10");
         assertEquals(90, result);
     }
 
     @Test
     public void testDiscountSAVE20() {
-        double result = PricingEngine.applyDiscount(100, "SAVE20");
+        double result = DiscountService.applyDiscount(100, "SAVE20");
         assertEquals(80, result);
     }
+
     @Test
     public void testVIPDiscount() {
-        double result = PricingEngine.applyVIPDiscount(100, "VIP");
+        double result = DiscountService.applyVIPDiscount(100, "VIP");
         assertEquals(95, result);
     }
 
     @Test
     public void testTax() {
-        double result = PricingEngine.applyTax(100);
-        assertEquals(115, result ,0.001);
+        double result = TaxService.applyTax(100);
+        assertEquals(115, result, 0.001);
     }
 }
