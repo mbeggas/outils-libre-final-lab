@@ -1,36 +1,38 @@
-# Lab: Pricing & Discount Engine (Refactoring + Gradle + Testing)
+# Pricing Engine Project
 
-## Objective
-This lab combines:
-- Git/GitHub workflow
-- Refactoring of poor-quality code
-- Gradle build system
-- Java unit testing (JUnit)
-- Python-based integration testing
+A simple pricing engine built with Java, demonstrating TDD, SOLID principles, and Clean Architecture.
 
-Students start from a badly designed Java class and progressively improve it.
+## Features
 
-## Project Overview
+- Calculate totals for items with customer-specific discounts
+- Support for VIP (20% discount) and Regular customers
+- Clean architecture with separation of concerns
+- Strategy pattern for discount logic
+- Comprehensive unit tests
 
-Build a **pricing engine** that calculates the final price of an order.
+## Architecture
 
-### Inputs
-- List of item prices
-- Quantities
-- Customer type (`REGULAR`, `VIP`)
-- Discount code (`SAVE10`, `SAVE20`, etc.)
+- **PricingRequest**: Input data object
+- **PricingEngine**: Core business logic
+- **DiscountStrategy**: Interface for discount calculations
+- **Invoice**: Output data object
+- **InvoicePrinter**: Presentation layer
 
-### Outputs
-- Subtotal
-- Discount amount
-- Tax
-- Final price
+## Running
 
-## Lab Workflow
+Use Maven to compile and test:
 
-1. Create a Gradle-based Java project  
-2. Initialize a Git repository and push to GitHub  
-3. Add the provided “bad design” starter code  
-4. Write initial unit tests (JUnit)  
-5. Refactor the code (improve structure, separation of concerns, readability)  
-6. Continue committing at each logical step with clear messages
+```bash
+mvn compile
+mvn test
+```
+
+Run the demo:
+
+```bash
+mvn exec:java -Dexec.mainClass="PricingApp"
+```
+
+## Development
+
+This project follows TDD practices with Conventional Commits.
