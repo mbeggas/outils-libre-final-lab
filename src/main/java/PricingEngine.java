@@ -1,10 +1,13 @@
 import java.util.List;
 
 public class PricingEngine {
-    public double calculateTotal(PricingRequest request) {
+    public Invoice calculateInvoice(PricingRequest request) {
         double subtotal = computeTotal(request.getItems());
         DiscountStrategy strategy = DiscountFactory.getStrategy(request.getCustomerType());
-        return strategy.applyDiscount(subtotal);
+        double total = strategy.applyDiscount(subtotal);
+        double discount = subtotal - total;
+
+        return new Invoice(request.getItems(), request.getCustomerType(), subtotal, discount, total);
     }
 
     private double computeTotal(List<Item> items) {
