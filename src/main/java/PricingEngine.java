@@ -1,9 +1,9 @@
 import java.util.List;
 
 public class PricingEngine {
-    public double calculateTotal(List<Item> items, String customerType) {
-        double subtotal = computeTotal(items);
-        DiscountStrategy strategy = DiscountFactory.getStrategy(customerType);
+    public double calculateTotal(PricingRequest request) {
+        double subtotal = computeTotal(request.getItems());
+        DiscountStrategy strategy = DiscountFactory.getStrategy(request.getCustomerType());
         return strategy.applyDiscount(subtotal);
     }
 
