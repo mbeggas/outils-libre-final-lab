@@ -68,7 +68,9 @@ class PricingServiceTest {
     @Test
     void testVipCustomerDiscount() {
         List<Double> prices = Arrays.asList(200.0);
-        List<Integer> qty = Arrays.asList(1);
+        List<Integer> qty = Arrays.asList(1); 
+
+        
 
         PriceResult result = service.calculate(
                 prices, qty,
