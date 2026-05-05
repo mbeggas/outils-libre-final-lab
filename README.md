@@ -1,5 +1,38 @@
 # Lab: Pricing & Discount Engine (Refactoring + Gradle + Testing)
 
+**Name:** Chikha Amjed  
+**Level:** 1 Master >> G1
+
+
+## How to Run
+
+### Build the Project
+
+
+.\gradlew.bat build
+
+
+### Run the Application
+
+
+.\gradlew.bat run
+
+
+
+### Run Java Tests (JUnit)
+
+
+.\gradlew.bat test
+
+
+### Run Python Integration Tests
+
+
+python integration_tests\test_pricing.py
+
+
+---
+
 ## Objective
 This lab combines:
 - Git/GitHub workflow
@@ -30,7 +63,9 @@ Build a **pricing engine** that calculates the final price of an order.
 
 1. Create a Gradle-based Java project  
 2. Initialize a Git repository and push to GitHub  
-3. Add the provided “bad design” starter code  
+3. Add the provided "bad design" starter code  
 4. Write initial unit tests (JUnit)  
 5. Refactor the code (improve structure, separation of concerns, readability)  
 6. Continue committing at each logical step with clear messages
+
+---
