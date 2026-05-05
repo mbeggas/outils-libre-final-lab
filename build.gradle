@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.lab'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'com.lab.pricing.PricingEngine'
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.register('integrationTest', Exec) {
+    dependsOn tasks.named('classes')
+    def defaultPython = System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3'
+    commandLine System.getenv('PYTHON') ?: defaultPython, 'tests/integration_test.py'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('integrationTest')
+}

@@ -1,0 +1,8 @@
+.gradle/
+build/
+*.class
+*.log
+__pycache__/
+.pytest_cache/
+.idea/
+.vscode/
