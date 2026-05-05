@@ -2,6 +2,7 @@ package com.lab.pricing;
 
 public class PricingEngine {
     private final DiscountCalculator discountCalculator = new DiscountCalculator();
+    private final TaxCalculator taxCalculator = new TaxCalculator();
 
     public PriceResult calculate(double[] itemPrices, int[] quantities, String customerType, String discountCode) {
         if (itemPrices == null || quantities == null) {
@@ -27,7 +28,7 @@ public class PricingEngine {
         double discountAmount = discountCalculator.calculateDiscount(subtotal, type, discountCode);
 
         double taxableAmount = subtotal - discountAmount;
-        double tax = taxableAmount * 0.08;
+        double tax = taxCalculator.calculateTax(taxableAmount);
         double finalPrice = taxableAmount + tax;
 
         return new PriceResult(
