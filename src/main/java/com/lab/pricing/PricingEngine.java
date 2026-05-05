@@ -1,6 +1,8 @@
 package com.lab.pricing;
 
 public class PricingEngine {
+    private final DiscountCalculator discountCalculator = new DiscountCalculator();
+
     public PriceResult calculate(double[] itemPrices, int[] quantities, String customerType, String discountCode) {
         if (itemPrices == null || quantities == null) {
             throw new IllegalArgumentException("Item prices and quantities are required");
@@ -22,19 +24,7 @@ public class PricingEngine {
         }
 
         CustomerType type = CustomerType.from(customerType);
-
-        double discountAmount = 0.0;
-        if (type == CustomerType.VIP) {
-            discountAmount = discountAmount + (subtotal * 0.05);
-        }
-
-        if (discountCode != null && discountCode.equalsIgnoreCase("SAVE10")) {
-            discountAmount = discountAmount + (subtotal * 0.10);
-        } else if (discountCode != null && discountCode.equalsIgnoreCase("SAVE20")) {
-            discountAmount = discountAmount + (subtotal * 0.20);
-        } else if (discountCode != null && discountCode.equalsIgnoreCase("SAVE5")) {
-            discountAmount = discountAmount + (subtotal * 0.05);
-        }
+        double discountAmount = discountCalculator.calculateDiscount(subtotal, type, discountCode);
 
         double taxableAmount = subtotal - discountAmount;
         double tax = taxableAmount * 0.08;
