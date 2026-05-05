@@ -10,7 +10,7 @@ class PricingEngineTest {
     void calculatesRegularCustomerWithSave10Code() {
         PricingEngine engine = new PricingEngine();
 
-        PricingEngine.PriceResult result = engine.calculate(
+        PriceResult result = engine.calculate(
                 new double[]{100.00, 50.00},
                 new int[]{2, 1},
                 "REGULAR",
@@ -27,7 +27,7 @@ class PricingEngineTest {
     void calculatesVipCustomerWithSave20Code() {
         PricingEngine engine = new PricingEngine();
 
-        PricingEngine.PriceResult result = engine.calculate(
+        PriceResult result = engine.calculate(
                 new double[]{80.00, 20.00},
                 new int[]{1, 1},
                 "VIP",
@@ -44,7 +44,7 @@ class PricingEngineTest {
     void ignoresUnknownDiscountCode() {
         PricingEngine engine = new PricingEngine();
 
-        PricingEngine.PriceResult result = engine.calculate(
+        PriceResult result = engine.calculate(
                 new double[]{10.00},
                 new int[]{3},
                 "REGULAR",
