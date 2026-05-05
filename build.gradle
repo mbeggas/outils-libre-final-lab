@@ -17,7 +17,7 @@ java {
 }
 
 application {
-    mainClass = 'com.lab.pricing.PricingEngine'
+    mainClass = 'com.lab.pricing.PricingEngineApp'
 }
 
 dependencies {

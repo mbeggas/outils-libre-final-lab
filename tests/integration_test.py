@@ -13,7 +13,7 @@ def run_engine(prices, quantities, customer_type, discount_code):
             "java",
             "-cp",
             str(CLASS_DIR),
-            "com.lab.pricing.PricingEngine",
+            "com.lab.pricing.PricingEngineApp",
             prices,
             quantities,
             customer_type,
