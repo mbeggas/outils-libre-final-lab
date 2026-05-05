@@ -21,8 +21,10 @@ public class PricingEngine {
             subtotal = subtotal + (itemPrices[i] * quantities[i]);
         }
 
+        CustomerType type = CustomerType.from(customerType);
+
         double discountAmount = 0.0;
-        if (customerType != null && customerType.equalsIgnoreCase("VIP")) {
+        if (type == CustomerType.VIP) {
             discountAmount = discountAmount + (subtotal * 0.05);
         }
 
