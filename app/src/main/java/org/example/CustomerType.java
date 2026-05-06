@@ -15,4 +15,11 @@ public enum CustomerType {
             return REGULAR;
         }
     }
+
+    public DiscountStrategy discountStrategy() {
+        return switch (this) {
+            case VIP -> amount -> amount * 0.8;
+            default -> amount -> amount;
+        };
+    }
 }

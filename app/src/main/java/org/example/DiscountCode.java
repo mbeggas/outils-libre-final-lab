@@ -19,8 +19,8 @@ public enum DiscountCode {
 
     public DiscountStrategy strategy() {
         return switch (this) {
-            case SAVE10 -> new SAVE10Discount();
-            case SAVE20 -> new SAVE20Discount();
+            case SAVE10 -> amount -> amount * 0.9;
+            case SAVE20 -> amount -> amount * 0.8;
             default -> amount -> amount;
         };
     }
