@@ -1,8 +1,8 @@
 public class DiscountService {
 
-    public double applyCustomerDiscount(double total, String customerType) {
+    public double applyCustomerDiscount(double total, CustomerType customerType) {
 
-        if (customerType.equals("VIP")) {
+        if (customerType == CustomerType.VIP) {
             return total * 0.8;
         }
 
