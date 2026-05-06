@@ -1,36 +1,172 @@
-# Lab: Pricing & Discount Engine (Refactoring + Gradle + Testing)
+# 💰 Pricing & Discount Engine
 
-## Objective
-This lab combines:
-- Git/GitHub workflow
-- Refactoring of poor-quality code
-- Gradle build system
-- Java unit testing (JUnit)
-- Python-based integration testing
+## 📌 Overview
+This project is a **Java-based Pricing Engine** built using **Gradle** and tested with **JUnit 5**.
 
-Students start from a badly designed Java class and progressively improve it.
+It simulates a real-world e-commerce pricing system that calculates the final order price by applying:
+- Item pricing
+- Quantity handling
+- Customer-based discounts (VIP)
+- Coupon discounts (SAVE10)
+- Tax calculation
 
-## Project Overview
+The project focuses on:
+- Clean Code principles
+- Refactoring techniques
+- Unit testing
+- Design patterns (Strategy Pattern)
+- Git workflow best practices
 
-Build a **pricing engine** that calculates the final price of an order.
+---
 
-### Inputs
-- List of item prices
-- Quantities
-- Customer type (`REGULAR`, `VIP`)
-- Discount code (`SAVE10`, `SAVE20`, etc.)
+## ⚙️ Features
 
-### Outputs
-- Subtotal
-- Discount amount
-- Tax
-- Final price
+- 🧾 Calculate subtotal from multiple items
+- 👤 Apply customer-based discount (VIP)
+- 🎟️ Apply coupon discount (SAVE10)
+- 🧮 Apply tax calculation (15%)
+- 🧩 Strategy Pattern for flexible discount system
+- 🧪 Unit testing with JUnit 5
 
-## Lab Workflow
+---
 
-1. Create a Gradle-based Java project  
-2. Initialize a Git repository and push to GitHub  
-3. Add the provided “bad design” starter code  
-4. Write initial unit tests (JUnit)  
-5. Refactor the code (improve structure, separation of concerns, readability)  
-6. Continue committing at each logical step with clear messages
+## 🏗️ Architecture
+
+The system is structured into modular components:
+
+### Core Components:
+- `App.java` → Main pricing engine
+- `DiscountStrategy` → Interface for discount rules
+- `VIPDiscount` → VIP discount implementation
+- `SAVE10Discount` → Coupon discount implementation
+- `TaxService` → Handles tax calculation
+
+### Design Pattern Used:
+✔ Strategy Pattern  
+Used to separate discount logic into independent classes, making the system:
+- Flexible
+- Extensible
+- Easy to maintain
+
+---
+
+## 🧪 Testing Strategy
+
+Unit tests are implemented using **JUnit 5**.
+
+### Covered scenarios:
+- Regular customer without discounts
+- VIP discount only
+- Coupon discount only
+- Combined discounts (VIP + SAVE10)
+- Multiple items calculation
+
+# 🚀 Discount Calculation System (Java + Gradle)
+
+A clean and modular Java project demonstrating **Design Patterns**, **Refactoring**, and **Unit Testing**.
+
+---
+
+## 🔧 Build & Run
+
+### Run tests
+
+```bash
+./gradlew test
+```
+
+### Build project
+
+```bash
+./gradlew build
+```
+
+---
+
+## 🧠 Refactoring Highlights
+
+This project was improved through iterative refactoring:
+
+* Separated business logic into services
+* Implemented **Strategy Pattern** for discounts
+* Improved code readability and maintainability
+* Fixed combined discount calculation logic
+* Reduced code duplication
+
+---
+
+## 📊 Example Calculation
+
+**Input:**
+
+* Items: 100 + 50
+* Quantities: 1 + 2
+* Customer Type: VIP
+* Coupon: SAVE10
+
+**Process:**
+
+* Subtotal = 200
+* VIP discount (20%) → 160
+* SAVE10 discount (10%) → 144
+* Tax (15%) → 165.6
+
+**Output:**
+
+```
+165.6
+```
+
+---
+
+## 📁 Project Structure
+
+```
+app/
+ └── src/
+     ├── main/java/org/example/
+     │   ├── App.java
+     │   ├── DiscountStrategy.java
+     │   ├── VIPDiscount.java
+     │   ├── SAVE10Discount.java
+     │   ├── TaxService.java
+     │   └── DiscountService.java
+     └── test/java/org/example/
+         └── AppTest.java
+```
+
+---
+
+## 🔄 Git Workflow
+
+* `feat:` Add initial test cases
+* `refactor:` Apply Strategy Pattern
+* `test:` Add comprehensive unit tests
+* `refactor:` Improve structure and separation of concerns
+
+---
+
+## 🎯 Key Learning Outcomes
+
+* Gradle build system
+* Unit testing with JUnit 5
+* Clean Code principles
+* Design Patterns (Strategy Pattern)
+* Refactoring techniques
+* Git workflow best practices
+
+---
+
+## 📌 Author
+
+**Kenza Sedouga**
+Master IoT Student
+
+---
+
+## 🏁 Project Status
+
+✔ Completed
+✔ Tests Passing
+✔ Refactored Architecture
+✔ Ready for Submission
