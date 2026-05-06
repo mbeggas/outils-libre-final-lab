@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class AppTest {
 
-    // 1. حالة عادية (بدون خصم)
+    // حالات اختبار للعملاء العاديين
     @Test
     void regularCustomerNoDiscount() {
         double result = App.calculate(
@@ -20,7 +20,7 @@ public class AppTest {
         assertEquals(172.5, result, 0.01);
     }
 
-    // 2. VIP discount فقط
+    // حالات اختبار للعملاء VIP
     @Test
     void vipCustomerDiscountOnly() {
         double result = App.calculate(
@@ -34,7 +34,7 @@ public class AppTest {
         assertEquals(184.0, result, 0.01);
     }
 
-    // 3. كود خصم فقط SAVE10
+    // حالات اختبار لكود الخصم SAVE10
     @Test
     void save10Only() {
         double result = App.calculate(
@@ -48,7 +48,7 @@ public class AppTest {
         assertEquals(207.0, result, 0.01);
     }
 
-    // 4. كود خصم SAVE20
+    // حالات اختبار لكود الخصم SAVE20
     @Test
     void save20Only() {
         double result = App.calculate(
@@ -62,7 +62,7 @@ public class AppTest {
         assertEquals(184.0, result, 0.01);
     }
 
-    // 5. VIP + SAVE10 معًا (أقوى test مهم جدًا)
+    // حالات اختبار مجمعة: VIP + SAVE10
     @Test
     void vipAndSave10Combined() {
         double result = App.calculate(
@@ -76,7 +76,7 @@ public class AppTest {
         assertEquals(82.8, result, 0.01);
     }
 
-    // 5. حالة متعددة المنتجات
+    // حالات اختبار متعددة المنتجات
     @Test
     void multipleItemsTest() {
         double result = App.calculate(
