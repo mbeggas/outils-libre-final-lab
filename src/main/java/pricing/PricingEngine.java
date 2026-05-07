@@ -1,32 +1,24 @@
 package pricing;
-
-import java.util.List;
-
 public class PricingEngine {
 
-    public double calculate(List<Double> prices,
-                            List<Integer> quantities,
+    public double calculate(double[] prices, int[] qty,
                             String customerType,
-                            String discountCode) {
+                            String coupon) {
 
-        double subtotal = 0;
+        double total = 0;
 
-        for (int i = 0; i < prices.size(); i++) {
-            subtotal += prices.get(i) * quantities.get(i);
+        for (int i = 0; i < prices.length; i++) {
+            total += prices[i] * qty[i];
         }
 
-        double discount = 0;
+        if (customerType.equals("VIP")) {
+            total *= 0.9;
+        }
 
-        if (discountCode.equals("SAVE10"))
-            discount = subtotal * 0.10;
-        else if (discountCode.equals("SAVE20"))
-            discount = subtotal * 0.20;
+        if (coupon.equals("SAVE10")) {
+            total -= 10;
+        }
 
-        if (customerType.equals("VIP"))
-            discount += subtotal * 0.05;
-
-        double tax = (subtotal - discount) * 0.19;
-
-        return subtotal - discount + tax;
+        return total;
     }
 }
